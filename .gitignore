@@ -1,0 +1,25 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/uploads/
+backend/outputs/
+*.pyc
+*.pyo
+
+# Node
+frontend/node_modules/
+frontend/build/
+
+# Model (too large for GitHub)
+backend/models/best.pt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Extra files
+SETUP_GUIDE.md
+frontend_setup.md
+src_files/
+Final Project Report.docx
+backend/yolov8n.pt
