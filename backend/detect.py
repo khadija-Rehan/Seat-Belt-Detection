@@ -124,14 +124,20 @@ def detect_seatbelt(image_path, output_folder):
 
             # ── Draw bounding box ──
             x1, y1, x2, y2 = map(int, box.xyxy[0])
-            color = (0, 255, 0) if detected else (0, 0, 255)  # green / red
+            is_belt = label.lower() in seatbelt_classes
+            color = (0, 255, 0) if is_belt else (0, 0, 255)  # green / red
+
+            # Short clean label text
+            if is_belt:
+                label_text = f"Belt: {confidence:.0%}"
+            else:
+                label_text = f"No Belt: {confidence:.0%}"
 
             # Draw rectangle
             cv2.rectangle(annotated_image, (x1, y1), (x2, y2), color, 2)
 
             # Draw label background
-            label_text = f"{label} {confidence:.2f}"
-            (tw, th), _ = cv2.getTextSize(label_text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 1)
+            (tw, th), _ = cv2.getTextSize(label_text, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 1)
             cv2.rectangle(annotated_image, (x1, y1 - th - 10), (x1 + tw + 6, y1), color, -1)
 
             # Draw label text
@@ -140,7 +146,7 @@ def detect_seatbelt(image_path, output_folder):
                 label_text,
                 (x1 + 3, y1 - 5),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
+                0.55,
                 (255, 255, 255),
                 1,
                 cv2.LINE_AA
